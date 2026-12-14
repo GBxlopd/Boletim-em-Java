@@ -1,0 +1,276 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #172033;
+    --muted: #64748b;
+    --line: #dbe3ef;
+    --surface: #ffffff;
+    --background: #eef3f9;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warning: #92400e;
+    --warning-bg: #fef3c7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+.boletim-header,
+.section-title,
+.student-card,
+.grades-card,
+.summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.boletim-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 22px 24px;
+}
+
+.boletim-header h1,
+.student-card h2,
+.section-title h2 {
+    margin: 0;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.student-card,
+.grades-card {
+    margin-bottom: 16px;
+    padding: 20px 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 12px;
+    color: var(--text);
+    font: inherit;
+}
+
+input:focus {
+    border-color: var(--primary);
+    outline: 3px solid rgba(37, 99, 235, 0.12);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 0;
+}
+
+.button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.button-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--primary-dark);
+}
+
+.button-secondary {
+    background: #e9eef6;
+    color: var(--text);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: center;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+}
+
+td input {
+    min-width: 70px;
+    text-align: center;
+}
+
+td:first-child input {
+    min-width: 150px;
+    text-align: left;
+}
+
+.status,
+.remove-button {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-aprovado {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-reprovado {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.status-pendente,
+.remove-button {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.remove-button {
+    border: 0;
+    cursor: pointer;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 18px 24px;
+}
+
+.summary div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.summary div + div {
+    border-left: 1px solid var(--line);
+    margin-left: 24px;
+    padding-left: 24px;
+}
+
+.summary span {
+    color: var(--muted);
+}
+
+.summary strong {
+    font-size: 20px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+@media (max-width: 760px) {
+    .container {
+        width: min(100% - 20px, 1100px);
+        margin: 10px auto;
+    }
+
+    .form-grid,
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .summary div + div {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        margin: 12px 0 0;
+        padding: 12px 0 0;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .button,
+    .remove-button {
+        display: none;
+    }
+
+    .student-card,
+    .grades-card,
+    .summary,
+    .boletim-header {
+        break-inside: avoid;
+    }
+}

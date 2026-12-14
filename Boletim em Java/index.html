@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletim Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="boletim-header">
+            <div>
+                <p class="eyebrow">Sistema escolar</p>
+                <h1>Boletim do aluno</h1>
+            </div>
+            <button id="imprimir" class="button button-secondary" type="button">Imprimir</button>
+        </header>
+
+        <section class="student-card" aria-labelledby="dados-aluno">
+            <h2 id="dados-aluno">Dados do aluno</h2>
+            <div class="form-grid">
+                <label>
+                    Nome do aluno
+                    <input id="nomeAluno" type="text" placeholder="Digite o nome">
+                </label>
+                <label>
+                    Turma
+                    <input id="turma" type="text" placeholder="Ex.: 1º A">
+                </label>
+                <label>
+                    Média para aprovação
+                    <input id="mediaAprovacao" type="number" value="7" min="0" max="10" step="0.1">
+                </label>
+            </div>
+        </section>
+
+        <section class="grades-card" aria-labelledby="titulo-notas">
+            <div class="section-title">
+                <h2 id="titulo-notas">Notas</h2>
+                <button id="adicionarDisciplina" class="button button-primary" type="button">
+                    + Adicionar disciplina
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Disciplina</th>
+                            <th>1º bimestre</th>
+                            <th>2º bimestre</th>
+                            <th>3º bimestre</th>
+                            <th>4º bimestre</th>
+                            <th>Média</th>
+                            <th>Situação</th>
+                            <th><span class="sr-only">Ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaDisciplinas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="summary" aria-label="Resumo geral">
+            <div>
+                <span>Média geral</span>
+                <strong id="mediaGeral">0.0</strong>
+            </div>
+            <div>
+                <span>Resultado geral</span>
+                <strong id="resultadoGeral" class="status status-pendente">Pendente</strong>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
